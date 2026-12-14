@@ -1,0 +1,26 @@
+<Project>
+  <!-- Common settings for the .NET Framework 4.8.1 add-in projects. Builds on Windows and Linux
+       with the .NET SDK alone: reference assemblies come from NuGet, so no targeting pack. -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ComVisible>false</ComVisible>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Office.Interop.Outlook" Version="15.0.4797.1004" PrivateAssets="all" ExcludeAssets="runtime" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Microsoft.CSharp" />
+    <Compile Include="$(MSBuildThisFileDirectory)OfficeInterfaces.cs" Link="Interop\OfficeInterfaces.cs" />
+  </ItemGroup>
+  <!-- Embed the Outlook interop types so that no PIA has to exist on the target machine. -->
+  <Target Name="EmbedOutlookInterop" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <ReferencePath Condition="'%(FileName)' == 'Microsoft.Office.Interop.Outlook'">
+        <EmbedInteropTypes>true</EmbedInteropTypes>
+        <Private>false</Private>
+      </ReferencePath>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Shared\NetFxProject.props" />
+  <PropertyGroup>
+    <AssemblyName>SecureMailRing.AddIn</AssemblyName>
+    <RootNamespace>SecureMailRing.AddIn</RootNamespace>
+  </PropertyGroup>
+  <!-- The rule engine is compiled into this assembly rather than referenced: Outlook probes for
+       dependencies in its own folder, so a second DLL would not be found without a resolver. -->
+  <ItemGroup>
+    <Compile Include="..\SecureMailRing.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\config.sample.json" LogicalName="SecureMailRing.AddIn.config.sample.json" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+</Project>

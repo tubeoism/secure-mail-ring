@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Shared\NetFxProject.props" />
+  <PropertyGroup>
+    <AssemblyName>SecureMailRing.Spike</AssemblyName>
+    <RootNamespace>SecureMailRing.Spike</RootNamespace>
+  </PropertyGroup>
+</Project>

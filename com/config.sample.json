@@ -1,0 +1,26 @@
+{
+  "schema": "smr-com/1",
+  "settings": {
+    "language": "vi",
+    "checkExternalWithoutRing": true,
+    "policyFloor": {},
+    "lookalikeExceptions": []
+  },
+  "rings": [
+    {
+      "id": "VD-ABC",
+      "name": "Ví dụ: Khách hàng ABC",
+      "subjectTag": "[VD-ABC]",
+      "members": ["abccorp.example", "*.abcgroup.example", "ke.toan@doitac.example"],
+      "tokens": ["VD-ABC"],
+      "internalDomain": "allow",
+      "policy": {
+        "outsider": "acknowledge",
+        "missingToken": "warn",
+        "foreignRingToken": "block",
+        "lookalike": "block"
+      },
+      "expiresAt": null
+    }
+  ]
+}
