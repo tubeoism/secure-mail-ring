@@ -1,14 +1,25 @@
 name: COM add-in
 on:
   pull_request:
-    paths: ['com/**', '.github/workflows/com.yml']
+    paths: ['com/**', 'packages/core/src/**', '.github/workflows/com.yml']
   push:
     branches: ['claude/COM-*']
-    paths: ['com/**', '.github/workflows/com.yml']
+    paths: ['com/**', 'packages/core/src/**', '.github/workflows/com.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  parity:
+    # The C# rule engine is a port of packages/core; its fixtures must match the current TS core.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Regenerate parity fixtures
+        run: node --experimental-strip-types --no-warnings --import ./com/tools/parity/register.mjs com/tools/parity/gen.mjs
+      - name: Fixtures are current
+        run: git diff --exit-code -- com/tests/SecureMailRing.Core.Tests/Fixtures/parity.json
   build:
     runs-on: windows-latest
     defaults:

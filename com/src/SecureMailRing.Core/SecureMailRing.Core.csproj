@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure rule engine, ported from packages/core (TypeScript). No Outlook, no I/O, no network.
+       netstandard2.0 so that the .NET Framework 4.8.1 add-in and the Linux test run share it. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>SecureMailRing.Core</AssemblyName>
+    <RootNamespace>SecureMailRing.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecureMailRing.Core.Tests" />
+  </ItemGroup>
+</Project>
