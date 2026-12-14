@@ -157,6 +157,21 @@ namespace SecureMailRing.Core.Tests
         }
 
         [Fact]
+        public void ReadmeQuickTestScenario()
+        {
+            var policy = new Policy { [PolicyKey.Outsider] = PolicyMode.Acknowledge, [PolicyKey.Lookalike] = PolicyMode.Block };
+            var ring = Ring("KH-TEST", new[] { "gmail.com" }, new[] { "TEST" }, policy);
+            var rings = new[] { ring };
+            var ok = Evaluator.Evaluate(ring, rings, new Settings(), Mail(new[] { "toi@gmail.com" }, files: new[] { "TEST bao cao.txt" }, from: "toi@tunt.example"), Now);
+            Assert.Equal(Verdict.Allow, ok.Verdict);
+            var cc = Evaluator.Evaluate(ring, rings, new Settings(), Mail(new[] { "toi@gmail.com" }, cc: new[] { "ai@outlook.com" }, files: new[] { "TEST bao cao.txt" }, from: "toi@tunt.example"), Now);
+            Assert.Equal(Verdict.Acknowledge, cc.Verdict);
+            var look = Evaluator.Evaluate(ring, rings, new Settings(), Mail(new[] { "ban@gmai1.com" }, from: "toi@tunt.example"), Now);
+            Assert.Equal(Verdict.Block, look.Verdict);
+            Assert.Contains(look.Findings, f => f.Kind == PolicyKey.Lookalike && f.Params["similarTo"] == "gmail.com");
+        }
+
+        [Fact]
         public void PolicyHelpers()
         {
             var strict = PolicyRules.StrictPreset();

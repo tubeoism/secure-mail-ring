@@ -1,10 +1,10 @@
 name: COM add-in
 on:
   pull_request:
-    paths: ['com/**', 'packages/core/src/**', '.github/workflows/com.yml']
+    paths: ["com/**", "packages/core/src/**", ".github/workflows/com.yml"]
   push:
-    branches: ['claude/COM-*']
-    paths: ['com/**', 'packages/core/src/**', '.github/workflows/com.yml']
+    branches: ["claude/COM-*"]
+    paths: ["com/**", "packages/core/src/**", ".github/workflows/com.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with: { node-version: "22" }
       - name: Regenerate parity fixtures
         run: node --experimental-strip-types --no-warnings --import ./com/tools/parity/register.mjs com/tools/parity/gen.mjs
       - name: Fixtures are current
@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: '8.0.x' }
+        with: { dotnet-version: "8.0.x" }
       - name: Parse PowerShell scripts
         shell: pwsh
         run: |
@@ -50,6 +50,7 @@ jobs:
         run: |
           Copy-Item -Recurse scripts out/scripts
           Copy-Item docs/*.md out/ -ErrorAction SilentlyContinue
+          Copy-Item README.md out/
           Copy-Item config.sample.json out/ -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
         with:

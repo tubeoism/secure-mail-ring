@@ -176,7 +176,7 @@ namespace SecureMailRing.Core
 
         private static string? ReadText(JsonValue? v, string name, int max, bool required, List<string> errors)
         {
-            if (v == null)
+            if (v == null || (!required && v.Kind == JsonKind.Null))
             {
                 if (required) errors.Add($"thiếu \"{name}\"");
                 return null;

@@ -88,7 +88,7 @@ namespace SecureMailRing.Core.Tests
       ""expiresAt"": ""2027-06-30"",
       ""policy"": { ""outsider"": ""block"", ""missingToken"": ""acknowledge"" }
     },
-    { ""id"": ""KH-XYZ"", ""members"": [""xyz.vn""] }
+    { ""id"": ""KH-XYZ"", ""members"": [""xyz.vn""], ""expiresAt"": null }
   ]
 }";
 
@@ -114,6 +114,15 @@ namespace SecureMailRing.Core.Tests
             Assert.Equal(PolicyMode.Warn, r.Policy[PolicyKey.Lookalike]);
             Assert.Equal("KH-XYZ", c.Rings[1].Name);
             Assert.Equal("", c.Rings[1].SubjectTag);
+        }
+
+        [Fact]
+        public void ShippedSampleLoads()
+        {
+            var path = System.IO.Path.Combine(System.AppContext.BaseDirectory, "config.sample.json");
+            var c = ConfigLoader.Load(System.IO.File.ReadAllText(path));
+            Assert.Empty(c.Errors);
+            Assert.Single(c.Rings);
         }
 
         [Theory]

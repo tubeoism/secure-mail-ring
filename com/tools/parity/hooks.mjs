@@ -1,7 +1,7 @@
 // Module hooks for running packages/core TypeScript directly under node --experimental-strip-types:
 // extensionless relative imports resolve to .ts (or /index.ts), and valibot resolves to a stub.
 import { existsSync, statSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { URL, fileURLToPath, pathToFileURL } from "node:url";
 
 const stub = new URL("./valibot-stub.mjs", import.meta.url).href;
 

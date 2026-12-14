@@ -4,3 +4,4 @@ coverage
 package-lock.json
 project_plan.md
 *.md
+com/tests/**/Fixtures/

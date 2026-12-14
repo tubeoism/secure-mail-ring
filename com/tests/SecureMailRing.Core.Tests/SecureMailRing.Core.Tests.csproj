@@ -15,5 +15,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Fixtures\parity.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config.sample.json" Link="config.sample.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
