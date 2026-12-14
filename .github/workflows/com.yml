@@ -1,0 +1,47 @@
+name: COM add-in
+on:
+  pull_request:
+    paths: ['com/**', '.github/workflows/com.yml']
+  push:
+    branches: ['claude/COM-*']
+    paths: ['com/**', '.github/workflows/com.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem scripts -Filter *.ps1) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            foreach ($e in $errors) { Write-Host "$($f.Name): $($e.Message)"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+      - name: Test core
+        run: dotnet test tests/SecureMailRing.Core.Tests -c Release
+        if: hashFiles('com/tests/SecureMailRing.Core.Tests/*.csproj') != ''
+      - name: Build add-ins
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Package
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse scripts out/scripts
+          Copy-Item docs/*.md out/ -ErrorAction SilentlyContinue
+          Copy-Item config.sample.json out/ -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secure-mail-ring-com
+          path: com/out
+          retention-days: 30
